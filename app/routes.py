@@ -2,6 +2,7 @@ from flask import render_template, flash, redirect, url_for
 from app import app
 from app.forms import InputForm
 import json 
+from app.model_run import *
 
 dataset = [{
   'year': 2984,
@@ -106,7 +107,7 @@ dataset = [{
 }, {
   'year': 2792,
   'description': '1717: Creation of the Viceroyalty of New Granada',
-  'countries': ['New Granada'],
+  'countries': ['CO'],
   'sentiment': '#F26B38'
 }, {
   'year': 520,
@@ -185,7 +186,7 @@ dataset = [{
   'sentiment': '#2F9599 '
 }, {
   'year': 2072,
-  'description': '1822: Independence of Brazil proclaimed by Dom Pedro I',
+  'description': '1822: Independence of Brazil proclaimed by Dom Pedro LI',
   'countries': ['BR'],
   'sentiment': '#2F9599 '
 }, {
@@ -676,7 +677,7 @@ dataset = [{
 }, {
   'year': 1800,
   'description': '1947: Independence of India and of Pakistan (Pakistan came into being on August 14, and India on August 15)[6]',
-  'countries': ['IN', 'PK'],
+  'countries': ['IN'],
   'sentiment': '#2F9599 '
 },  {
   'year': 1800,
@@ -1181,4 +1182,4 @@ def index():
         flash('Requested for handles {} {}'.format(
             form.fst_handle.data, form.snd_handle.data))
         return #EC2049irect(url_for('index'))
-    return render_template('index.html', title='Home', cnmap = cnmap, dataset=dataset,form=form)
+    return render_template('index.html', title='Home', all_states = all_states, cnmap = cnmap, dataset=dataset,form=form)
